@@ -278,7 +278,8 @@ def run_tick(config: dict, dry_run: bool = False) -> str:
 
         # ── 4. Portfolio summary ──
         summary_parts.append(
-            f"💰 bal=${portfolio.balance:.2f} "
+            f"💰 equity=${equity:,.2f} "
+            f"(free ${portfolio.balance:,.2f}, margin ${margin_locked:,.2f}) "
             f"open={len(portfolio.open_positions)} "
             f"trades={portfolio.total_trades} "
             f"WR={portfolio.win_rate():.1f}%"
